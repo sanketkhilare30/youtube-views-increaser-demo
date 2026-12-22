@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Multi-View Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>YouTube Multi-View Player</h1>
+    <div class="stats">
+      <span>Active Players: <strong id="activeCount">0</strong></span>
+      <span>Session Watch Time: <strong id="watchTime">00:00:00</strong></span>
+      <span id="reloadCountdownWrap" class="hidden">
+        Next Reload: <strong id="reloadCountdown">--:--</strong>
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="control-panel">
+      <div class="field full">
+        <label for="videoUrls">YouTube Video URLs or IDs (one per line)</label>
+        <textarea
+          id="videoUrls"
+          rows="3"
+          placeholder="https://www.youtube.com/watch?v=VIDEO_ID_1&#10;https://youtu.be/VIDEO_ID_2"
+        ></textarea>
+      </div>
+
+      <div class="settings-row">
+        <div class="field">
+          <label for="viewCount">Total Windows (1–30)</label>
+          <input type="number" id="viewCount" min="1" max="30" value="4" />
+        </div>
+
+        <div class="field">
+          <label for="playbackRate">Playback Speed</label>
+          <select id="playbackRate">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x (Normal)</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="staggerSec">Stagger Load (sec)</label>
+          <input type="number" id="staggerSec" min="0" max="30" value="1" />
+        </div>
+
+        <div class="field">
+          <label for="refreshMins">Auto-Reload (min, 0 = off)</label>
+          <input type="number" id="refreshMins" min="0" max="180" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="gridCols">Columns</label>
+          <select id="gridCols">
+            <option value="auto" selected>Auto</option>
+            <option value="2">2 Columns</option>
+            <option value="3">3 Columns</option>
+            <option value="4">4 Columns</option>
+            <option value="5">5 Columns</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <div class="btn-group">
+          <button id="startBtn" class="btn btn-primary">Load Players</button>
+          <button id="clearBtn" class="btn btn-danger">Clear All</button>
+        </div>
+
+        <div class="btn-group">
+          <button id="playAllBtn" class="btn btn-secondary">Play All</button>
+          <button id="pauseAllBtn" class="btn btn-secondary">Pause All</button>
+          <button id="muteAllBtn" class="btn btn-secondary">Mute All</button>
+          <button id="unmuteAllBtn" class="btn btn-secondary">Unmute All</button>
+        </div>
+      </div>
+
+      <p id="statusText" class="status">
+        Paste one or more YouTube links above and click <strong>Load Players</strong>.
+      </p>
+    </section>
+
+    <section id="videoGrid" class="video-grid"></section>
+  </main>
+
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
